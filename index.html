@@ -395,9 +395,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       font-size: 12.5px;
       color: var(--ink-3);
     }
+    footer .visit { white-space: nowrap; }
 
     @media (max-width: 860px) {
       .wrap { padding: 0 20px; }
@@ -596,6 +598,7 @@
       <footer>
         <span>于强 · 光伏储能服务</span>
         <span>通信基站机房 · 光伏 + 储能 · 备电 8 小时</span>
+        <span id="busuanzi_container_page_pv" class="visit" style="display:none">已访问 <span id="busuanzi_value_page_pv"></span> 次</span>
       </footer>
 
     </div>
@@ -632,5 +635,7 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     })();
   </script>
+  <!-- 公开访问计数器（不蒜子，只统计本页访问次数） -->
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
