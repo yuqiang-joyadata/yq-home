@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="于强：光伏储能服务。在通信基站机房内建设光伏+储能，靠峰谷价差与光伏发电节省运营商电费，备电时长提升至 8 小时。" />
+  <title>于强 · 光伏储能服务</title>
+  <style>
+    :root {
+      --ink: #101828;
+      --ink-2: #344054;
+      --ink-3: #667085;
+      --line: #e4e7ec;
+      --bg: #ffffff;
+      --bg-soft: #f7f9f8;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 48px 0 40px;
+    }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .brand-name { font-size: 15px; color: var(--ink); }
+    .brand-sub { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+    .top-link {
+      font-size: 13px;
+      color: var(--ink-3);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      transition: border-color .2s, color .2s;
+    }
+    .top-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+    .hello {
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(36px, 5.2vw, 62px);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h1 span { color: var(--accent); }
+    .lede {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--ink-2);
+      max-width: 720px;
+      margin: 0 0 40px;
+    }
+    .lede strong { color: var(--ink); font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.4fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      background: var(--bg);
+    }
+    .card.soft { background: var(--bg-soft); border-color: transparent; }
+
+    .card-title {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    /* 谁 */
+    .who-name { font-size: 26px; font-weight: 700; margin: 0 0 4px; }
+    .who-role { font-size: 14px; color: var(--accent); font-weight: 600; margin: 0 0 16px; }
+    .who-text { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    /* 怎么做 */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .step { display: flex; gap: 14px; }
+    .step-num {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .step h3 { font-size: 15px; margin: 0 0 3px; font-weight: 600; }
+    .step p { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+
+    /* 价值条 */
+    .value {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: 40px;
+    }
+    .value-item {
+      padding: 18px 20px 18px 0;
+    }
+    .value-item + .value-item {
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+    .value-k { font-size: 20px; font-weight: 700; margin: 0 0 2px; color: var(--accent); }
+    .value-v { font-size: 12.5px; color: var(--ink-3); margin: 0; }
+
+    /* 联系 */
+    .contact {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 28px;
+    }
+    .contact-label {
+      font-size: 13px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+    .contact-item {
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .placeholder {
+      display: inline-block;
+      min-width: 96px;
+      border-bottom: 1px dashed var(--ink-3);
+      color: var(--ink-3);
+      font-size: 13px;
+      padding-bottom: 1px;
+    }
+    .placeholder small { font-size: 11.5px; color: #98a2b3; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 860px) {
+      .wrap { padding: 0 20px; }
+      .screen { padding: 28px 0 26px; }
+      header.top { margin-bottom: 30px; }
+      main { justify-content: flex-start; }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
+      h1 { font-size: 32px; margin-bottom: 14px; }
+      .lede { margin-bottom: 24px; }
+      .value { grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
+      .value-item + .value-item { padding-left: 0; border-left: 0; }
+      .value-item:nth-child(odd) { padding-right: 12px; }
+      .value-item:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+      .value-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .contact { margin-top: 22px; gap: 10px 22px; }
+      footer { padding-top: 22px; flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="wrap">
+
+      <header class="top">
+        <div class="brand">
+          <div class="brand-mark">于</div>
+          <div>
+            <span class="brand-name">于强</span>
+            <span class="brand-sub"> · 光伏储能服务</span>
+          </div>
+        </div>
+        <a class="top-link" href="#contact">联系我</a>
+      </header>
+
+      <main>
+        <p class="hello">你好，我是于强</p>
+        <h1>给通信基站机房<br /><span>装上光伏 + 储能</span></h1>
+        <p class="lede">
+          在通信基站机房内建设<strong>光伏 + 储能电池</strong>，用<strong>峰谷价差</strong>与<strong>光伏发电</strong>结算，帮助电信运营商节省 Opex 预算中的电费，同时把整体系统备电时长提升到 <strong>8 小时</strong>。项目由第三方投资，多方共赢。
+        </p>
+
+        <div class="grid">
+          <!-- 我是谁 -->
+          <section class="card soft">
+            <p class="card-title">我是谁</p>
+            <p class="who-name">于强</p>
+            <p class="who-role">光伏储能服务 · 通信机房光储一体化</p>
+            <p class="who-text">
+              专注在通信基站与机房场景推进光储一体化试点，做的是把「设备 + 电费 + 投资结构」算清楚的事。
+            </p>
+            <div class="tags">
+              <span class="tag">通信基站机房</span>
+              <span class="tag">光伏发电</span>
+              <span class="tag">储能电池</span>
+              <span class="tag">峰谷价差</span>
+              <span class="tag">8 小时备电</span>
+            </div>
+          </section>
+
+          <!-- 我正在做什么 -->
+          <section class="card">
+            <p class="card-title">我在做什么</p>
+            <div class="flow">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h3>在机房内装光伏 + 储能</h3>
+                  <p>利用基站机房现有空间，部署光伏与储能电池系统。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h3>靠峰谷价差 + 光伏发电结算</h3>
+                  <p>谷电充电、峰电放电，叠加光伏自发自用，形成电费收益。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h3>帮运营商省电费、增备电</h3>
+                  <p>直接节省 Opex 预算中的电费支出，同时把系统备电时长提升到 8 小时。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <h3>第三方投资落地</h3>
+                  <p>由第三方投资建设，不占运营商投资预算，形成多方共赢的结果。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 四个价值点 -->
+        <div class="value">
+          <div class="value-item">
+            <p class="value-k">省 Opex</p>
+            <p class="value-v">节省电费预算</p>
+          </div>
+          <div class="value-item">
+            <p class="value-k">8 小时</p>
+            <p class="value-v">整体系统备电时长</p>
+          </div>
+          <div class="value-item">
+            <p class="value-k">峰谷价差</p>
+            <p class="value-v">储能收益来源</p>
+          </div>
+          <div class="value-item">
+            <p class="value-k">第三方投资</p>
+            <p class="value-v">多方共赢</p>
+          </div>
+        </div>
+
+        <!-- 联系 -->
+        <div class="contact" id="contact">
+          <span class="contact-label">联系我</span>
+          <span class="contact-item">手机：<span class="placeholder">待填写</span></span>
+          <span class="contact-item">微信：<span class="placeholder">待填写</span></span>
+          <span class="contact-item">邮箱：<span class="placeholder">待填写</span></span>
+        </div>
+      </main>
+
+      <footer>
+        <span>于强 · 光伏储能服务</span>
+        <span>通信基站机房 · 光伏 + 储能 · 备电 8 小时</span>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
