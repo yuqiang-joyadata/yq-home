@@ -318,6 +318,12 @@
       transition: transform .3s;
     }
     .gallery-item:hover img { transform: scale(1.03); }
+    /* 横向截图占两列，避免被 3:4 竖框裁掉大半 */
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 3 / 2;
+    }
+    .gallery-item.wide img { object-fit: contain; }
 
     /* 大图弹层 */
     .lightbox {
@@ -397,6 +403,7 @@
       .metric { padding: 12px 14px; }
       .metric-k { font-size: 18px; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { aspect-ratio: 16 / 10; }
       footer { padding-top: 22px; flex-direction: column; gap: 4px; }
     }
   </style>
@@ -540,6 +547,12 @@
             </button>
             <button class="gallery-item" type="button" data-full="assets/ems-panel.jpg" data-cap="设备面板 · 电池电压 53.0V / 输出电压 229V">
               <img src="assets/ems-panel.jpg" alt="设备面板 · 电池电压 53.0V / 输出电压 229V" loading="lazy" />
+            </button>
+            <button class="gallery-item wide" type="button" data-full="assets/dashboard-sample.jpg" data-cap="数据看板 · 电费账 / 储能 / 负载（示意数据）">
+              <img src="assets/dashboard-sample.jpg" alt="数据看板 · 电费账 / 储能 / 负载（示意数据）" loading="lazy" />
+            </button>
+            <button class="gallery-item wide" type="button" data-full="assets/snapshot-sample.png" data-cap="运行快照 · 储能时序三行对照（站名已隐去）">
+              <img src="assets/snapshot-sample.png" alt="运行快照 · 储能时序三行对照（站名已隐去）" loading="lazy" />
             </button>
             <button class="gallery-item" type="button" data-full="assets/station-5.jpg" data-cap="储能电池柜 · 机房一角">
               <img src="assets/station-5.jpg" alt="储能电池柜 · 机房一角" loading="lazy" />
